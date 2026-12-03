@@ -1,0 +1,50 @@
+{
+  "name": "reloop-passport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ReLoop Passport — Digital Product Passports for refurbished laptops on the Compellio Registry API (BlockJump Challenge 2 PoC).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "registry:up": "docker compose -f registry/docker-compose.yml up -d registry-api ethereum",
+    "registry:pull": "docker compose -f registry/docker-compose.yml pull registry-api ethereum",
+    "registry:up:patched": "docker compose -f registry/docker-compose.yml -f registry/docker-compose.patched.yml up -d --build",
+    "registry:explorer": "docker compose -f registry/docker-compose.yml --profile explorer up -d explorer",
+    "registry:down": "docker compose -f registry/docker-compose.yml --profile explorer down",
+    "registry:logs": "docker compose -f registry/docker-compose.yml logs -f registry-api",
+    "smoke": "tsx scripts/smoke.ts",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "canonicalize": "^5.1.0",
+    "next": "^16.4.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "viem": "^2.58.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

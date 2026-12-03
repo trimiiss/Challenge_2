@@ -1,0 +1,9 @@
+# LEGACY (no longer needed): Compellio fixed the TAR update bug in dcap-web v0.0.8.
+# `npm run registry:up` now runs the official image. This override builds DCAP.Web from upstream
+# source (commit bd26551) with the one-line fix in registry/patch/Dockerfile and is kept only as
+# a record of the issue found during the PoC. Use it via `npm run registry:up:patched`.
+services:
+  registry-api:
+    image: reloop/dcap-web:bd26551-update-fix
+    build:
+      context: ./patch

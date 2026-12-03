@@ -1,0 +1,60 @@
+# Local Compellio Registry stack for ReLoop Passport development.
+#
+# Source: https://github.com/compellio/DCAP.Web/blob/main/docker-compose.yml
+# Changes from the official file:
+#  1. The Registry API is published on host port 8080 (official file uses 6060) so it matches the
+#     BlockJump Getting Started guide ("API localhost:8080, Swagger UI localhost:8080/swagger, Chain :8545").
+#  2. The Otterscan block explorer is optional (compose profile "explorer").
+#  3. Chain settings can be overridden from registry/.env (git-ignored) for a live testnet.
+#  4. The Registry image is pinned to v0.0.9. v0.0.8 fixed the TAR update (PUT) bug found during this
+#     PoC; v0.0.9 is the first multi-arch image (linux/amd64 + linux/arm64). Override with DCAP_IMAGE.
+#
+# WARNING: the private key below is the PUBLICLY KNOWN Anvil/Hardhat account #0.
+# It is only for the throw-away local chain. NEVER use it on a testnet or mainnet.
+# For a live network, override DCAP__PrivateKey / DCAP__BlockchainUrl / DCAP__BlockchainId
+# from an untracked .env file (see README "Live testnet (optional)").
+name: reloop-registry
+services:
+  registry-api:
+    image: ${DCAP_IMAGE:-ghcr.io/compellio/dcap-web:v0.0.9}
+    pull_policy: missing
+    depends_on: [ ethereum ]
+    ports:
+      - "8080:8080"
+    environment:
+      DCAP__PrivateKey: ${DCAP_PRIVATE_KEY:-0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80}
+      DCAP__BlockchainUrl: ${DCAP_BLOCKCHAIN_URL:-http://ethereum:8545/}
+      DCAP__BlockchainId: ${DCAP_BLOCKCHAIN_ID:-31337}
+      DCAP__UriPrefix: https://registry.example.com/
+      ASPNETCORE_ENVIRONMENT: Development
+    volumes:
+      - registry-data:/data
+
+  ethereum:
+    # Local Ethereum blockchain for testing (replace with live network when deploying)
+    image: ghcr.io/foundry-rs/foundry:stable
+    entrypoint: [ "anvil" ]
+    command: [ "--host", "0.0.0.0", "--state", "/state/anvil.json" ]
+    stop_grace_period: 30s
+    user: root
+    ports:
+      # Host port is configurable in case another local chain already uses 8545:
+      #   CHAIN_HOST_PORT=18545 npm run registry:up   and set CHAIN_RPC_URL=http://localhost:18545
+      - "${CHAIN_HOST_PORT:-8545}:8545"
+    volumes:
+      - anvil-state:/state
+
+  explorer:
+    # Local Ethereum explorer for testing (use live network's explorer when deploying)
+    # Optional (ReLoop change): only started with `--profile explorer` / `npm run registry:explorer`.
+    profiles: [ "explorer" ]
+    image: otterscan/otterscan:latest
+    depends_on: [ ethereum ]
+    ports:
+      - "5100:80"
+    environment:
+      ERIGON_URL: "http://127.0.0.1:8545"
+
+volumes:
+  registry-data:
+  anvil-state:

@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next.js / build
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+
+# environment & secrets — only the example file is committed
+.env
+.env.*
+!.env.example
+registry/.env
+*.pem
+*.key
+**/secrets/**
+
+# local runtime data: passport index + uploaded evidence files
+.data/
+
+# logs / OS
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
