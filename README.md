@@ -241,7 +241,8 @@ This has **not** been tested in this PoC.
 ## Project docs
 
 - [docs/architecture.md](docs/architecture.md): architecture, request flows, data ownership, trust model
-- [docs/adoption-plan.md](docs/adoption-plan.md): first user, outreach, pilot, metrics, assumptions
+- [docs/adoption-plan.md](docs/adoption-plan.md): first users, market evidence, outreach, pilots, pricing, metrics, timeline (cited)
+- [docs/outreach-kit.md](docs/outreach-kit.md): first message, interview script, interview log and letter-of-intent template
 - [docs/demo-script.md](docs/demo-script.md): timed two-minute demo
 - [docs/submission-report-draft.md](docs/submission-report-draft.md): report draft to move into Compellio's template
 - [docs/acceptance-checklist.md](docs/acceptance-checklist.md): tests mapped to the challenge criteria

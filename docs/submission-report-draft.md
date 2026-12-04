@@ -100,19 +100,10 @@ Screenshots: [workspace list] · [create result with TAR ID] · [public page] ·
 
 Summary of `docs/adoption-plan.md`:
 
-- **First user:** one refurbisher in Prishtina or Prizren. We have [no confirmed partner yet / name only if confirmed in writing].
-- **Pilot:** 20–30 laptops over 6 weeks. Includes onboarding, QR labels on devices and links in online listings.
-- **Outreach:**
-  - a list of 15–20 local refurbishers, contacted directly with a sample QR label and the demo video;
-  - demos in BlockJump, University of Prishtina and startup networks;
-  - asking institutional buyers (schools, NGOs) to request passports from their suppliers.
-- **Metrics (targets, not results):**
-  - ≥ 70 % of pilot devices with no *Missing* labels;
-  - ≤ 5 minutes median to create a passport;
-  - ≥ 50 % of buyer scans read the page;
-  - < 2 % failed registrations;
-  - the shop's willingness to continue at a stated price.
-- **Business model hypothesis:** a monthly fee per shop (e.g. €15–30) or a per-passport fee. To be tested in the pilot exit interview.
+- **First users (targets, not partners):** retailers that already sell used stock (Gjirafa50 Outlet, Macintoks, MerrJep company sellers). Second channel: donor and NGO school laptop batches (e.g. Labdoo, UNICEF-backed programmes).
+- **Pilots:** A, 1 shop, 20–30 laptops, 6 weeks (feasibility); B, 2–3 shops, 50–150 laptops, about 3 months, with a matched comparison for price and days-to-sale.
+- **Metrics (targets, not results):** ≥ 90 % of devices passported; median ≤ 5 min per passport; ≥ 20 % of sold devices scanned (observed benchmarks: JRC 24 %, EON 12 %); < 2 % failed registrations; ≥ 2 shops paying or signing a letter of intent after Pilot B.
+- **Business model hypothesis:** €9.99 a month including 20 passports, then €0.50 each, tested against a flat €0.75 per passport. Donor batches €1–2 per device. Kosovo is a validation market (about €2k–14k a year, estimate); revenue comes from donors, Albania and EU refurbishers.
 
 ## 8. What remains to validate
 
