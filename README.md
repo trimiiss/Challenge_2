@@ -215,9 +215,26 @@ The local chain is enough for the PoC. To try Etherlink Shadownet as in the guid
    ```
 
 3. In `.env.local`, set `CHAIN_RPC_URL=https://node.shadownet.etherlink.com`.
-4. Run `npm run registry:up`.
+4. Run `npm run registry:up`, then reseed (`npm run seed -- --replace`). Passports created on the local chain show *not found* on Etherlink.
 
-This has **not** been tested in this PoC.
+Tested on 2026-12-05 with dcap-web v0.0.9. In `npm run smoke`, create, read, update, history, on-chain `getChecksum` and tamper detection all passed. The demo seed registered 3 passports, and their on-chain checksums match the Registry's.
+
+Demo passports registered on Etherlink Shadownet (2026-12-05). Each contract's on-chain checksum matches its Registry checksum:
+
+| Passport | Shows | TAR ID |
+|---|---|---|
+| RLP-2026-0009 | Complete passport | [`urn:tar:eip155.127823:0x28aa5d6f792c8dca62ac50d069b729b955e565c0`](https://shadownet.explorer.etherlink.com/address/0x28aa5d6f792c8dca62ac50d069b729b955e565c0) |
+| RLP-2026-0010 | Missing evidence | [`urn:tar:eip155.127823:0x6ca1cf51fea371d3ea373732f02257f1ed1ef425`](https://shadownet.explorer.etherlink.com/address/0x6ca1cf51fea371d3ea373732f02257f1ed1ef425) |
+| RLP-2026-0011 | Version history (3 versions) | [`urn:tar:eip155.127823:0x4d81f8e639db7638aa47819b5465036a61da2fb8`](https://shadownet.explorer.etherlink.com/address/0x4d81f8e639db7638aa47819b5465036a61da2fb8) |
+
+The contracts and their checksums are public on the explorer. The passport JSON lives in the Registry, so the public passport pages (`/passport/127823/<address>`) only open while the ReLoop app and its Registry are running.
+
+What to expect on Shadownet:
+
+- **Cost.** A create deploys a contract for about 0.038 XTZ. An update costs about 0.001 XTZ. A full reseed costs about 0.12 XTZ.
+- **Speed.** A create takes about 5–10 s.
+- **Intermittent create failures.** The Registry sometimes returns HTTP 500 *Contract deployment failed* (inner `NullReferenceException`) even though the deploy succeeded on-chain. The wallet still had funds when this happened. Retry the create. Each failed attempt leaves an unused contract and costs one deploy fee. The cause is not confirmed. It may be the Registry reading the new contract before the public RPC returns it.
+- The last smoke step (an informational checksum probe that does one extra create) can hit this failure. All checks before it still count.
 
 ## Known limitations
 
@@ -235,7 +252,7 @@ This has **not** been tested in this PoC.
 |---|---|
 | Header shows **Registry offline** | Start Docker Desktop, then `npm run registry:up`. The first start can take a minute. Check <http://localhost:8080/swagger>. |
 | `docker compose up` seems to hang | Make sure only one compose command runs at a time. Check `docker ps`. Restart Docker Desktop if needed. |
-| Create fails: *Contract deployment failed* | The Registry cannot reach the chain or the wallet has no funds. Check that the `ethereum` container is running (`docker ps`). |
+| Create fails: *Contract deployment failed* | The Registry cannot reach the chain or the wallet has no funds. Check that the `ethereum` container is running (`docker ps`). On Etherlink, if the wallet has funds, retry: see [Live testnet](#live-testnet-optional). |
 | Update fails: *double 0x prefix* | Your Registry image is older than v0.0.8. Run `npm run registry:pull`, then `npm run registry:up`. |
 | Old passports show *not found* | The chain/Registry volumes were wiped. Click **Reseed demo data**. |
 | On-chain check shows UNAVAILABLE | `CHAIN_RPC_URL` is empty, unreachable, or points to a different chain than the TAR. |
