@@ -122,6 +122,7 @@ It also prints how the running Registry hashes a non-canonical body (information
 
 Unit tests cover:
 
+- operator access (forged `Host: localhost` is refused when `OPERATOR_TOKEN` is set);
 - payload validation (including the rule that private notes never reach the payload);
 - Registry adapter parsing and error mapping;
 - URL encoding of TAR IDs;
@@ -151,8 +152,9 @@ QR codes encode `PUBLIC_BASE_URL` + `/passport/<chainId>/<address>`. With the de
 
 1. Find your computer's LAN IP (`ipconfig` on Windows, for example `192.168.1.20`).
 2. In `.env.local`, set `PUBLIC_BASE_URL=http://192.168.1.20:3000`.
-3. Start with `npm run dev -- -H 0.0.0.0`, or `npm start -- -H 0.0.0.0` after a build, and allow Node through the firewall if asked.
-4. Scan the QR. The public passport page works from the phone. The operator workspace stays blocked on non-localhost hosts.
+3. Also set `OPERATOR_TOKEN=<long random string>` (the Host check alone can be forged from the Wi-Fi) and `PUBLIC_CHAIN_RPC_URL=http://192.168.1.20:8545` so the phone can read the chain itself.
+4. Start with `npm run dev -- -H 0.0.0.0`, or `npm start -- -H 0.0.0.0` after a build, and allow Node through the firewall if asked.
+5. Scan the QR. The public passport page works from the phone. The workspace needs `/workspace?operator_token=…`.
 
 For a demo from anywhere you need a public HTTPS host for the app (and a reachable Registry). That is not set up in this PoC.
 
@@ -163,9 +165,11 @@ For a demo from anywhere you need a public HTTPS host for the app (and a reachab
 | `COMPELLIO_REGISTRY_BASE_URL` | `http://localhost:8080/api/v1/TAR` | TAR resource of the Registry API |
 | `CHAIN_RPC_URL` | `http://localhost:8545` | Read-only JSON-RPC for the on-chain checksum check. Empty = disabled (shows UNAVAILABLE) |
 | `PUBLIC_BASE_URL` | `http://localhost:3000` | Origin encoded in QR codes and share links |
+| `PUBLIC_CHAIN_RPC_URL` | `CHAIN_RPC_URL` | RPC the **visitor's browser** uses to read the smart contract itself for *Check it yourself*. Must be reachable from the visitor's device |
+| `OPERATOR_TOKEN` | unset | When set, the workspace and operator APIs need this token (open `/workspace?operator_token=…` once; an HttpOnly cookie keeps it 12 h). **Set it whenever the app listens on the network.** |
 | `RELOOP_DATA_DIR` | `.data` | Local index and evidence files (git-ignored) |
 | `REGISTRY_READ_TIMEOUT_MS` / `REGISTRY_WRITE_TIMEOUT_MS` | `10000` / `120000` | Timeouts |
-| `ALLOW_REMOTE_OPERATOR` | unset | `true` serves the workspace on non-localhost hosts. Do not use on a shared network. |
+| `ALLOW_REMOTE_OPERATOR` | unset | `true` disables all operator checks. Do not use on a shared network; use `OPERATOR_TOKEN` instead. |
 
 Registry/chain settings for a live testnet go in `registry/.env` (git-ignored): `DCAP_PRIVATE_KEY`, `DCAP_BLOCKCHAIN_URL`, `DCAP_BLOCKCHAIN_ID`. See [Live testnet (optional)](#live-testnet-optional).
 
@@ -191,6 +195,7 @@ Until the fix was released, the PoC used [`registry/patch/Dockerfile`](registry/
 - **TAR Profiles**: `src/lib/services/profile.ts`. Follows the DCAP.Web README's *Data initialization*, as the BlockJump guide asks. The root profile asset schema is registered first (verbatim from the README). The ReLoop asset profile then points to it in its `@context`. Each passport's `@context` is the profile's TAR ID.
 - **Registry adapter**: `src/lib/registry/client.ts`. Typed and zod-validated. Bodies are sent as **JCS canonical JSON**. All writes go through one serial queue, and double submits are collapsed by idempotency key.
 - **Verification**: `src/lib/services/verification.ts` and `src/lib/chain.ts`. Registry checksum and on-chain `getChecksum(version−1)` are compared with `SHA-256(JCS(data))`.
+- **Independent check in the browser**: `src/components/TamperTest.tsx`. The visitor's browser hashes the data itself and reads `getChecksum(version−1)` from the smart contract over `PUBLIC_CHAIN_RPC_URL`, not through the ReLoop server. If the server served altered data, this shows MISMATCH.
 - **Trust labels**: `src/lib/passport/status.ts`. *Verified by checksum* · *Evidence attached — not independently verified* · *Declared by operator* · *Missing* · *Expired* · *File does not match registered hash*.
 - **Local index**: `.data/index.json`. Passport number → TAR ID, plus private notes. Never shown as current Registry data.
 
@@ -216,7 +221,7 @@ This has **not** been tested in this PoC.
 
 ## Known limitations
 
-- **No operator authentication.** Operator pages and APIs are only served when the Host is `localhost`/`127.0.0.1`. That is a safety net, not access control.
+- **No operator accounts.** Operator pages and APIs need `OPERATOR_TOKEN` when it is set; without it they are served only when the Host is `localhost`/`127.0.0.1`, which is a safety net, not access control. A pilot needs real logins.
 - **Local, single-process storage** (JSON index and file store). Fine for a demo, not for several servers.
 - **Registry**: needs dcap-web v0.0.8 or later for updates (pinned to v0.0.9). The local chain and Registry volumes can be wiped, after which old TAR IDs show *not found*. DCAP.Web's `DELETE` is a no-op, so TARs are never deleted.
 - **Trust model**: checksums prove integrity, not truth. Evidence is not reviewed by any independent party. Labels say so.

@@ -87,7 +87,7 @@ For each version shown, the server computes:
 3. **On-chain check:** `getChecksum(version − 1)` on the TAR contract (zero-based on-chain indices), read via JSON-RPC with `viem` → `MATCH` / `MISMATCH` / `UNAVAILABLE` (e.g. chain not configured or a different chain).
 4. **Overall:** `MISMATCH` if any comparison mismatches; `MATCH` if the Registry check matches; otherwise `UNAVAILABLE`. A successful HTTP response alone never produces a green badge.
 
-The public page also includes **"Check it yourself"**: the canonical JSON is hashed in the visitor's browser, and editing a single character shows `MISMATCH`.
+The public page also includes **"Check it yourself"**: the visitor's browser hashes the canonical JSON and reads `getChecksum(version−1)` from the passport's smart contract directly over `PUBLIC_CHAIN_RPC_URL`, so this check does not depend on trusting the ReLoop server. Editing a single character shows `MISMATCH`.
 
 Evidence files are content-addressed. Each time a passport is displayed the stored files are re-hashed; a file whose bytes no longer match the registered hash is labelled *File does not match registered hash* and is not served.
 

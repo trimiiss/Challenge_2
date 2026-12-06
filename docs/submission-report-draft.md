@@ -45,7 +45,7 @@ Every claim carries one explicit label:
 1. **Create.** The refurbisher fills in the workspace form and attaches evidence files. The server validates the input and sends the passport to the Registry as RFC 8785 (JCS) canonical JSON. The Registry returns TAR ID, version 1, checksum and data (HTTP 201). The app checks that the returned data equals what was sent before showing *Registered*.
 2. **QR.** Each passport gets a QR code with copy, download and print. It encodes `/passport/<chainId>/<contractAddress>`, built from the TAR ID.
 3. **Read.** The buyer page reads the TAR from the Registry on every visit and never serves a cache. It shows identity, condition, warranty, a life-story timeline, components, origin, evidence, gaps and guidance.
-4. **Verify.** The server computes `SHA-256(JCS(data))` and compares it with the Registry checksum and with `getChecksum(version−1)` read from the passport's smart contract. The result is **MATCH**, **MISMATCH** or **UNAVAILABLE**. A "Check it yourself" box re-runs the hash in the visitor's browser, and editing one character turns the result into MISMATCH.
+4. **Verify.** The server computes `SHA-256(JCS(data))` and compares it with the Registry checksum and with `getChecksum(version−1)` read from the passport's smart contract. The result is **MATCH**, **MISMATCH** or **UNAVAILABLE**. A "Check it yourself" box re-runs the hash in the visitor's browser and reads the on-chain checksum from the smart contract itself, so it does not trust the ReLoop server; editing one character turns the result into MISMATCH.
 5. **Update.** Editing sends `PUT` to the Registry, which adds a new version. Stale edits (409) and no-op edits are refused. The history view reads every version from the Registry and lists what changed.
 6. **Gaps.** Repairs without evidence, missing inspections, warranties without an end date and expired documents are flagged to both the operator and the buyer.
 
@@ -80,7 +80,7 @@ Screenshots: [workspace list] · [create result with TAR ID] · [public page] ·
   - Evidence files are stored by content hash. A file is served only if the current passport marks it public and its bytes still match the registered hash.
 - **Failure handling:** typed errors for unreachable, timeout, not found, HTTP error and malformed response. The UI never shows fake success: no fallback data, and no green badge on HTTP success alone.
 - **Quality (2026-11-30):**
-  - 33 unit tests pass;
+  - 38 unit tests pass;
   - lint and type-check are clean;
   - the production build passes;
   - the end-to-end smoke test against the local Registry and chain passes all checks.

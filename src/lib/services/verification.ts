@@ -19,6 +19,10 @@ export interface Verification {
   /** Canonical (JCS) payload text that was hashed, so anyone can reproduce the check. */
   canonical: string;
   checkedAt: string;
+  /** Inputs for the independent in-browser check (TamperTest reads the contract itself). */
+  tarId: string;
+  version: number;
+  publicChainRpcUrl: string;
 }
 
 export async function verifyTar(tar: Tar, opts: { chain?: boolean } = {}): Promise<Verification> {
@@ -55,5 +59,8 @@ export async function verifyTar(tar: Tar, opts: { chain?: boolean } = {}): Promi
     overall,
     canonical,
     checkedAt: new Date().toISOString(),
+    tarId: tar.id,
+    version: tar.version,
+    publicChainRpcUrl: config.publicChainRpcUrl,
   };
 }

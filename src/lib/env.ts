@@ -14,6 +14,17 @@ export const config = {
   registryBaseUrl: read("COMPELLIO_REGISTRY_BASE_URL", "http://localhost:8080/api/v1/TAR").replace(/\/+$/, ""),
   /** Optional JSON-RPC endpoint of the chain the Registry anchors to (local Anvil by default). Empty disables on-chain checks. */
   chainRpcUrl: process.env.CHAIN_RPC_URL === undefined ? "http://localhost:8545" : process.env.CHAIN_RPC_URL.trim(),
+  /**
+   * JSON-RPC the VISITOR'S BROWSER uses to read the on-chain checksum itself, so the check does not
+   * depend on trusting this server. Defaults to CHAIN_RPC_URL. For a phone demo or a public deployment,
+   * set it to an RPC the visitor can reach (e.g. https://node.shadownet.etherlink.com).
+   */
+  publicChainRpcUrl:
+    process.env.PUBLIC_CHAIN_RPC_URL === undefined
+      ? process.env.CHAIN_RPC_URL === undefined
+        ? "http://localhost:8545"
+        : process.env.CHAIN_RPC_URL.trim()
+      : process.env.PUBLIC_CHAIN_RPC_URL.trim(),
   /** Public origin used in QR codes and share links. */
   publicBaseUrl: read("PUBLIC_BASE_URL", "http://localhost:3000").replace(/\/+$/, ""),
   /** Where the local passport index and uploaded evidence live. */

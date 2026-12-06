@@ -37,7 +37,7 @@ export function VerificationPanel({ v, version, compact = false }: { v: Verifica
         <Row label="On-chain checksum (smart contract)" value={v.chainChecksum ?? "—"} badge={<CheckBadge result={v.chain} />} note={v.chainNote} />
       </dl>
 
-      {!compact ? <TamperTest canonical={v.canonical} registryChecksum={v.registryChecksum} /> : null}
+      {!compact ? <TamperTest canonical={v.canonical} registryChecksum={v.registryChecksum} tarId={v.tarId} version={v.version} rpcUrl={v.publicChainRpcUrl} /> : null}
 
       <p className="rounded-lg bg-canvas p-3 text-xs leading-relaxed text-ink-3">
         <strong className="text-ink-2">What this proves, and what it does not.</strong> A matching checksum shows this passport&apos;s data has not been

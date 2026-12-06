@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "ReLoop Passport — Digital Product Passports for refurbished laptops on the Compellio Registry API (BlockJump Challenge 2 PoC).",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
