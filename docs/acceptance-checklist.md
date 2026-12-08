@@ -39,7 +39,7 @@ These tests map to the challenge criteria and to the definition of done in the b
 | 13 | No keys committed; public pages expose no private data | `.gitignore`; private note grep; private evidence route | ✅ `.env*`, `.data/`, `registry/.env` ignored; only the publicly known Anvil key is in the compose file (labelled). Private note absent from public HTML; private evidence file → 403; random hash → 403; workspace via LAN Host → 403 |
 | 14 | Tests, lint, production build pass | `npm test`, `npm run lint`, `npm run typecheck`, `npm run build` | ✅ (see the final run in the README or terminal) |
 | 15 | README gives a reproducible two-minute demo path | README "Two-minute demo path" + `docs/demo-script.md` | ✅ |
-| 16 | Report draft and adoption plan match the implementation; no fabricated claims | `docs/submission-report-draft.md`, `docs/adoption-plan.md` | ✅ placeholders marked; no partners or results claimed |
+| 16 | Report draft and adoption plan match the implementation; no fabricated claims | `ReLoop_Passport_PoC_Report_Bledi_Rexha.pdf`, `docs/adoption-plan.md` | ✅ final report filled in (team, contact, repository, video); no partners or results claimed |
 
 ## C. Smoke test output (`npm run smoke`)
 

@@ -244,7 +244,7 @@ What to expect on Shadownet:
 - **Trust model**: checksums prove integrity, not truth. Evidence is not reviewed by any independent party. Labels say so.
 - **QR on localhost** works only on the same machine (see [Testing the QR on a phone](#testing-the-qr-on-a-phone)).
 - Not mapped to the EU ESPR / DPP data requirements. This would need a proper standards and legal review.
-- The demo video and the final report in Compellio's template are **not** produced by this repository. See `docs/demo-script.md` and `docs/submission-report-draft.md`.
+- The final report is [ReLoop_Passport_PoC_Report_Bledi_Rexha.pdf](ReLoop_Passport_PoC_Report_Bledi_Rexha.pdf) (Word source alongside) and the demo video is [docs/ReLoop_Passport_Demo.mp4](docs/ReLoop_Passport_Demo.mp4).
 
 ## Troubleshooting
 
@@ -266,5 +266,5 @@ What to expect on Shadownet:
 - [docs/adoption-plan.md](docs/adoption-plan.md): first users, market evidence, outreach, pilots, pricing, metrics, timeline (cited)
 - [docs/outreach-kit.md](docs/outreach-kit.md): first message, interview script, interview log and letter-of-intent template
 - [docs/demo-script.md](docs/demo-script.md): timed two-minute demo
-- [docs/submission-report-draft.md](docs/submission-report-draft.md): report draft to move into Compellio's template
+- [ReLoop_Passport_PoC_Report_Bledi_Rexha.pdf](ReLoop_Passport_PoC_Report_Bledi_Rexha.pdf): final PoC report in Compellio's template
 - [docs/acceptance-checklist.md](docs/acceptance-checklist.md): tests mapped to the challenge criteria
