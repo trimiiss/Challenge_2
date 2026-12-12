@@ -214,7 +214,7 @@ The local chain is enough for the PoC. To try Etherlink Shadownet as in the guid
    DCAP_BLOCKCHAIN_ID=127823
    ```
 
-3. In `.env.local`, set `CHAIN_RPC_URL=https://node.shadownet.etherlink.com`.
+3. In `.env.local`, set `CHAIN_RPC_URL=https://node.shadownet.etherlink.com`. `npm run smoke` does not read `.env.local`, so pass it in the shell: `CHAIN_RPC_URL=https://node.shadownet.etherlink.com npm run smoke` (PowerShell: `$env:CHAIN_RPC_URL="https://node.shadownet.etherlink.com"; npm run smoke`). Otherwise the on-chain checks fail with *Configured chain is 31337, but this TAR lives on chain 127823*.
 4. Run `npm run registry:up`, then reseed (`npm run seed -- --replace`). Passports created on the local chain show *not found* on Etherlink.
 
 Tested on 2026-12-05 with dcap-web v0.0.9. In `npm run smoke`, create, read, update, history, on-chain `getChecksum` and tamper detection all passed. The demo seed registered 3 passports, and their on-chain checksums match the Registry's.
@@ -258,7 +258,7 @@ What to expect on Shadownet:
 | On-chain check shows UNAVAILABLE | `CHAIN_RPC_URL` is empty, unreachable, or points to a different chain than the TAR. |
 | *Bind for 0.0.0.0:8545 failed: port is already allocated* (or Create fails with *Contract deployment failed*) | Another local chain uses 8545, so the `ethereum` container has no network. Either stop the other chain, or run `CHAIN_HOST_PORT=18545 npm run registry:up` (PowerShell: `$env:CHAIN_HOST_PORT=18545; npm run registry:up`) and set `CHAIN_RPC_URL=http://localhost:18545` in `.env.local`. The Registry reaches the chain inside Docker, so only the host port changes. |
 | Port 8080 already in use | Stop the other service, or change the port mapping in `registry/docker-compose.yml` and `COMPELLIO_REGISTRY_BASE_URL`. |
-| `npm test` fails in every file with *Cannot read properties of undefined (reading 'config')* | On Windows, the terminal's working directory has a lowercase drive letter (`c:\…`), so Vitest loads itself twice. Open the terminal at `C:\…` (for example `cd C:\path\to\Challenge_2`) and run it again. |
+| `npm test` fails in every file with *Cannot read properties of undefined (reading 'config')* | On Windows, the terminal's working directory has a lowercase drive letter (`c:\…`), so Vitest loads itself twice. Open the terminal at `C:\…` (for example `cd C:\path\to\ReLoop-Passport`) and run it again. |
 | Workspace returns 403 | You opened it via a LAN IP. Use `http://localhost:3000/workspace`. |
 
 ## Project docs
