@@ -5,8 +5,6 @@ These tests map to the challenge criteria and to the definition of done in the b
 **Status key**
 
 - ✅ verified on 2026-11-30 against the local Registry stack (patched DCAP.Web build `bd26551` + Anvil chain 31337), and re-verified on 2026-12-02 against the **official `ghcr.io/compellio/dcap-web:v0.0.9`** image (smoke test, screenshots and demo recording)
-- 🔲 manual check still to do before recording or submitting
-
 **Environment:** Windows 11, Node 24.15, Docker Desktop 29.7, Next.js 16.4.6.
 
 ## A. Challenge criteria → evidence

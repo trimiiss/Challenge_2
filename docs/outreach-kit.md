@@ -1,33 +1,34 @@
 # Outreach kit: first conversations with shops and donors
 
-Use this kit before the submission (13 Dec 2026) and through January 2027. **Real conversations are the strongest evidence for the "plan to adoption" score.** Even 3–5 logged interviews, or one letter of intent, count for more than any desk research. Record only what people actually said. Do not name an organisation in the report as a partner unless it has agreed in writing.
+The material for the first conversations with shops and donors (December 2026 – January 2027, see [adoption plan](adoption-plan.md) §8). Do not name an organisation as a partner unless it has agreed in writing.
 
-## 1. Target list (fill in)
+## 1. Target list
 
-| # | Organisation | Type | Why it fits | Contact / channel | Status |
-|---|---|---|---|---|---|
-| 1 | Gjirafa50 Outlet | Retailer | Already sells used, open-box and repaired items with a warranty | | 🔲 |
-| 2 | Macintoks | Retailer | About 20 used business laptops listed | | 🔲 |
-| 3 | MerrJep company seller #1 | Shop | One of 84 company sellers in the Prishtina laptop category | | 🔲 |
-| 4 | Repair shop, Prishtina | Repair shop | | | 🔲 |
-| 5 | Repair shop, Prizren | Repair shop | | | 🔲 |
-| 6 | Labdoo (Kosovo projects) | NGO | Refurbishes and wipes donated laptops for schools | | 🔲 |
-| 7 | UNICEF Kosovo / school device programme | Donor | Has asked for "quality assurance" in school digitalisation | | 🔲 |
-| … | | | | | |
+All are targets; none has been contacted on behalf of ReLoop yet.
+
+| # | Organisation | Type | Why it fits | Channel |
+|---|---|---|---|---|
+| 1 | Gjirafa50 Outlet | Retailer | Already sells used, open-box and repaired items with a warranty | [gjirafa50.com/outlet](https://gjirafa50.com/outlet) |
+| 2 | Macintoks | Retailer | About 20 used business laptops listed | [macintoks.com](https://www.macintoks.com/collection/laptop-te-perdorur) |
+| 3 | MerrJep company sellers | Shops | 84 company sellers in the Prishtina laptop category | Their [MerrJep listings](https://www.merrjep.com/shpallje/elektronika/kompjutere/lap-top-notebook/prishtine) |
+| 4 | Laptop repair shops, Prishtina | Repair shops | Already repair and resell laptops; their job cards can become passports | Walk-in visit with a printed QR label |
+| 5 | Laptop repair shops, Prizren | Repair shops | Same; reachable through ITP Prizren | Walk-in visit; ITP Prizren introduction |
+| 6 | Labdoo (Kosovo projects) | NGO | Refurbishes and wipes donated laptops for schools | [labdoo.org](https://labdoo.org/de/content/edoovillage-1205-gjilan-schools-municipality-gjilan-kosovo) |
+| 7 | UNICEF Kosovo / school device programme | Donor | Has asked for "quality assurance" in school digitalisation | [UNICEF Kosovo](https://www.unicef.org/kosovoprogramme/) |
 
 ## 2. First message (Albanian, check the wording before sending)
 
-> Përshëndetje! Jam [emri], po ndërtoj **ReLoop Passport**, një "pasaportë digjitale" për laptopët e rinovuar. Për çdo laptop, dyqani regjistron çka është kontrolluar, riparuar ose ndërruar (bateria, disku, etj.) dhe garancinë. Blerësi skanon një kod QR dhe e sheh historinë, e cila nuk mund të ndryshohet pa u vërejtur.
+> Përshëndetje! Jam Bledi Rexha, po ndërtoj **ReLoop Passport**, një "pasaportë digjitale" për laptopët e rinovuar. Për çdo laptop, dyqani regjistron çka është kontrolluar, riparuar ose ndërruar (bateria, disku, etj.) dhe garancinë. Blerësi skanon një kod QR dhe e sheh historinë, e cila nuk mund të ndryshohet pa u vërejtur.
 > A keni 15 minuta këtë javë që t'ua tregoj një demo 2-minutëshe dhe t'ju pyes si ua dëshmoni sot blerësve punën që e bëni? Nuk shes asgjë tani, po kërkoj mendimin tuaj.
 
 **English version:**
 
-> Hi! I'm [name] and I'm building **ReLoop Passport**, a digital passport for refurbished laptops. For each laptop, the shop records what was checked, repaired or replaced (battery, disk, etc.) and the warranty. The buyer scans a QR code and sees that history, which can't be changed without it showing.
+> Hi! I'm Bledi Rexha and I'm building **ReLoop Passport**, a digital passport for refurbished laptops. For each laptop, the shop records what was checked, repaired or replaced (battery, disk, etc.) and the warranty. The buyer scans a QR code and sees that history, which can't be changed without it showing.
 > Do you have 15 minutes this week? I'd like to show you a 2-minute demo and ask how you prove your work to buyers today. I'm not selling anything yet; I want your opinion.
 
 Bring a **printed sample QR label** that opens a demo passport. If you are on the same Wi-Fi as the laptop running the demo, set `PUBLIC_BASE_URL` to its LAN IP (see the README).
 
-## 3. Discovery interview (15 minutes)
+## 3. Discovery conversation (15 minutes)
 
 Ask about what they do today, not what they might do in future.
 
@@ -45,14 +46,8 @@ Ask about what they do today, not what they might do in future.
 - How do you prove to your funders what happened to each donated device (wipe, condition, recipient)?
 - What would per-device proof be worth to you per laptop?
 
-## 4. Interview log (fill in; this is your evidence)
+## 4. Simple letter of intent (non-binding)
 
-| Date | Organisation (or "anonymous shop, Prishtina") | Role of person | Volume / month | Current evidence kept | Main pain | Pilot interest (none / maybe / yes / written) | Price reaction | Notes |
-|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
-
-**Summary for the report (only after real interviews):** "We spoke with N shops and M donors between [dates]. X keep written repair records, Y would put a QR in listings, Z agreed to a pilot [in writing]."
-
-## 5. Simple letter of intent (non-binding)
+The shop or donor fills in the brackets and signs.
 
 > [Organisation] is interested in testing ReLoop Passport in a free pilot of about [20–30] refurbished laptops over about [6] weeks, starting around [month 2027]. This letter is not binding and involves no payment. Contact: [name, role, email]. Signed: ______ Date: ______

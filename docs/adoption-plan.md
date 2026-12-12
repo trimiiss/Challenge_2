@@ -98,7 +98,7 @@ We say "tamper-evident", not "blockchain".
 |---|---|---|
 | 1 | Build a list of 20 sellers: Gjirafa50 Outlet, Macintoks, MerrJep company sellers, and repair shops in Prishtina and Prizren. | Dec 2026 |
 | 2 | Visit or message each with the 2-minute video and a **printed sample QR label**. Ask: *"How do you prove to a buyer what you fixed?"* Use the [outreach kit](outreach-kit.md). | Dec 2026–Jan 2027 |
-| 3 | Run 10–20 discovery interviews covering monthly volume, current evidence, warranty practice and willingness to pay. Log them in the outreach kit. | Jan 2027 |
+| 3 | Run 10–20 discovery conversations covering monthly volume, current evidence, warranty practice and willingness to pay. | Jan 2027 |
 | 4 | Use warm channels: BlockJump / Compellio, ICK incubation, ITP Prizren (including its European Digital Innovation Hub) and STIKK (120+ ICT companies) for introductions to retailers and distributors. | Ongoing |
 | 5 | Pull channel: ask a donor or NGO that buys refurbished batches to **require** passports from its supplier. | Mar–Apr 2027 |
 
@@ -130,7 +130,7 @@ We say "tamper-evident", not "blockchain".
 | Revenue per shop | €9.99–25 a month (20–50 passports) | Price test in Pilot B |
 | Revenue per donor device | €1–2 | Price test with the first batch |
 | Hosting for the pilot phase | about €20–40 a month (small VPS, backups) | Estimate |
-| Registry cost per passport and per update | **Unknown** | **Gating question for Compellio.** Each passport deploys its own contract; the per-write cost decides the floor price |
+| Registry cost per passport and per update | Network fee measured on Etherlink Shadownet: about **0.038 XTZ** per new passport (one contract deploy) and about **0.001 XTZ** per update | Measured on the testnet (README, *Live testnet*). Compellio's own production pricing is still the **gating question**: it decides the floor price |
 | Support | about 1 hour per shop per month in year 1 | Estimate |
 
 **Rule:** we do not lower the price below the confirmed Registry cost plus 50 % margin. If the per-passport cost is too high for €0.50, the fallback is a higher per-device price for donors and EU refurbishers (who already pay about $18 per device for Blancco erasure alone) rather than subsidising Kosovo retail.
@@ -165,7 +165,7 @@ We say "tamper-evident", not "blockchain".
 | Month | Milestone |
 |---|---|
 | **Dec 2026** | Submit to BlockJump (13 Dec). Begin outreach to 20 sellers. |
-| **Jan 2027** | 10–20 discovery interviews. Confirm Compellio Registry pricing and terms. Build operator login, HTTPS hosting, an Albanian-language UI and battery-report / wipe-log import. Apply to ICK or ITP Prizren incubation. |
+| **Jan 2027** | 10–20 discovery conversations. Confirm Compellio Registry pricing and terms. Build operator login, HTTPS hosting, an Albanian-language UI and battery-report / wipe-log import. Apply to ICK or ITP Prizren incubation. |
 | **Feb–Mar 2027** | Run **Pilot A**. Register the company (needed for grants). |
 | **Apr 2027** | Fix friction. Recruit Pilot B shops. Approach a donor or NGO for a 20–50-unit batch. |
 | **May–Jul 2027** | Run **Pilot B** and the pricing test. Apply to the MINTI/KIESA ICT Innovation Grant (€15–25k at up to 80 %; the 2026 call ran 3–23 July ([LuxDev](https://www.luxdev.lu/en/news/luxembourg-and-kosovo-launch-ict-innovation-and-clean-energy-grant-schemes))) and, if they run again, the Western Balkan Accelerator or EIT Jumpstarter. |
@@ -192,24 +192,7 @@ We say "tamper-evident", not "blockchain".
 
 Kosovo is the proving ground; the revenue case depends on donors and the EU, as stated in §9.
 
-## 14. Validation sprint before submission (5–12 Dec 2026)
-
-The single biggest upgrade to this plan is real conversations. Sprint, using the [outreach kit](outreach-kit.md):
-
-| Day | Action | Target |
-|---|---|---|
-| Fri 5 – Sat 6 Dec | Send the Albanian message to 15 sellers (Gjirafa50 Outlet, Macintoks, 10 MerrJep company sellers, 3 repair shops) and to Labdoo | 15 contacts |
-| Mon 8 – Wed 10 Dec | 15-minute visits or calls with the video and a printed QR label | **5 interviews** |
-| Thu 11 Dec | Ask every interested shop for the one-paragraph letter of intent | **1–2 letters of intent** |
-| Fri 12 Dec | Fill in the scoreboard below and copy one line into the report | Submit 13 Dec |
-
-**Scoreboard (fill in only with real results):**
-
-| Contacted | Interviewed | Keep written repair records | Would put a link in listings | Price reaction (€10/month or €0.75) | Letters of intent |
-|---|---|---|---|---|---|
-| — | — | — | — | — | — |
-
-## 15. Risks and how we handle them
+## 14. Risks and how we handle them
 
 | Risk | Mitigation |
 |---|---|
@@ -220,22 +203,24 @@ The single biggest upgrade to this plan is real conversations. Sprint, using the
 | Personal data in a public record | Private notes and private files never reach the Registry; form guidance; no buyer data stored |
 | Regulatory overclaim | No compliance claims; we map fields to future DPP rules only after a legal review |
 
-## 16. What must be built before a real pilot
+## 15. What must be built before a real pilot
 
 The PoC does not yet include:
 
 - operator login and per-shop accounts;
 - HTTPS hosting with a public QR URL;
-- a funded testnet or production Registry setup;
+- a production Registry setup (the Etherlink Shadownet testnet is already tested, see the README);
 - a backup of the local index;
 - a privacy-friendly scan counter;
 - an Albanian-language UI;
 - model templates and battery-report import.
 
-## 17. What we have validated so far
+## 16. What we have validated so far
 
 | Item | Status |
 |---|---|
 | Technical feasibility on the Compellio Registry (create, read, update, history, checksum) | ✅ Shown in the PoC; `npm run smoke` passes on the official dcap-web v0.0.9 |
+| Live testnet run (Etherlink Shadownet) | ✅ Smoke test passed and three demo passports anchored on 2026-12-05; on-chain checksums match the Registry |
+| Write cost on a live network | ✅ Measured on Shadownet: about 0.038 XTZ per new passport, about 0.001 XTZ per update (see §9) |
 | Market evidence (desk research) | ✅ Cited above |
-| Conversations with shops or donors | 🔲 **Not done yet.** Record them in the [outreach kit](outreach-kit.md) log, and only add confirmed facts here. |
+| Shops and donors | Outreach starts in December 2026 (§8). No organisation is named as a partner until it confirms in writing. |

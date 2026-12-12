@@ -33,12 +33,14 @@
 
 ## Capture checklist
 
-- [ ] Registry connected indicator visible at least once
-- [ ] TAR ID, version and checksum visible after creating
-- [ ] QR code visible and opened
-- [ ] Public page shows lifecycle, components, evidence labels
-- [ ] Verification: Registry MATCH + on-chain MATCH, then MISMATCH after editing
-- [ ] Incomplete-evidence example (Missing labels)
-- [ ] Version history with ≥ 2 versions and old version opened
-- [ ] Demo-data banner visible (fictional products)
-- [ ] Length ≤ 2:00
+Checked against the final video, [ReLoop_Passport_Demo.mp4](ReLoop_Passport_Demo.mp4) (1:48, 1080p, narrated and captioned).
+
+- [x] Registry connected indicator visible at least once
+- [x] TAR ID, version and checksum visible after creating
+- [x] QR code visible and opened
+- [x] Public page shows lifecycle, components, evidence labels
+- [x] Verification: Registry MATCH + on-chain MATCH, then MISMATCH after editing
+- [x] Incomplete-evidence example (Missing labels)
+- [x] Version history with ≥ 2 versions and old version opened
+- [x] Demo-data banner visible (fictional products)
+- [x] Length ≤ 2:00
